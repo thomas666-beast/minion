@@ -40,7 +40,7 @@ sub register {
   $api->get('/workers' => \&_list_workers)->name('minion_list_workers');
 }
 
-sub _app { shift->render('minion/app') }
+sub _app { shift->render('minion/app', layout => undef) }
 
 sub _history {
   my $c = shift;

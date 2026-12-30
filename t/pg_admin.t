@@ -244,7 +244,17 @@ subtest 'Different prefix and return route' => sub {
   $t->get_ok('/also_minion/api/stats')->status_is(200)->json_has('/uptime');
 };
 
+subtest 'Default layout of the application is ignored' => sub {
+  local app->defaults->{layout} = 'test_layout';
+  $t->get_ok('/minion')->status_is(200)->element_exists('#minion[data-config]')->element_exists_not('#test_layout');
+};
+
 # Clean up once we are done
 $pg->db->query('DROP SCHEMA minion_admin_test CASCADE');
 
 done_testing();
+
+__DATA__
+
+@@ layouts/test_layout.html.ep
+<div id="test_layout"></div>
